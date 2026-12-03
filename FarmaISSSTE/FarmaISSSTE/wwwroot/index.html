@@ -1,0 +1,1384 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmaISSSTE | Gestión farmacéutica</title>
+
+    <style>
+        :root {
+            --navy: #243b64;
+            --blue: #365d91;
+            --bg: #f3f5f9;
+            --white: #ffffff;
+            --text: #202938;
+            --muted: #718096;
+            --border: #e1e6ee;
+            --green: #21865a;
+            --orange: #d99a28;
+            --red: #c94b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .login {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #243b64, #496d9e);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px #15274455;
+        }
+
+        .login-logo {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: var(--navy);
+            color: white;
+            border-radius: 13px;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .login h1 {
+            margin: 0 0 5px;
+        }
+
+        .login p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .login input, .login select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            margin: 7px 0 16px;
+        }
+
+        .app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 245px;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            background: var(--navy);
+            color: white;
+            padding: 24px 15px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+            padding: 0 10px 22px;
+            border-bottom: 1px solid #ffffff30;
+        }
+
+            .brand small {
+                display: block;
+                font-size: 11px;
+                font-weight: 400;
+                color: #c9d4e6;
+                margin-top: 5px;
+            }
+
+        .nav-title {
+            color: #aebdd4;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin: 24px 10px 9px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            color: #e5ebf4;
+            padding: 12px 11px;
+            text-align: left;
+            border-radius: 7px;
+            margin: 2px 0;
+            font-size: 13px;
+        }
+
+            .nav-btn:hover, .nav-btn.active {
+                background: #ffffff1c;
+                color: white;
+            }
+
+        .main {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 68px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+            .topbar select {
+                padding: 8px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                max-width: 260px;
+            }
+
+        .content {
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 17px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card, .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+            .card small {
+                color: var(--muted);
+            }
+
+            .card strong {
+                display: block;
+                font-size: 28px;
+                margin: 10px 0 4px;
+            }
+
+            .card .symbol {
+                font-size: 22px;
+                float: right;
+            }
+
+        .panel {
+            margin-bottom: 20px;
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 6px;
+            color: white;
+            background: var(--blue);
+            font-size: 13px;
+            margin: 3px;
+        }
+
+            .btn:hover {
+                filter: brightness(.93);
+            }
+
+            .btn.green {
+                background: var(--green);
+            }
+
+            .btn.red {
+                background: var(--red);
+            }
+
+            .btn.gray {
+                background: #718096;
+            }
+
+            .btn.orange {
+                background: var(--orange);
+                color: #202938;
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 13px 11px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            color: var(--muted);
+            background: #f8f9fb;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: #edf0f5;
+        }
+
+            .badge.green {
+                background: #e2f4eb;
+                color: #21865a;
+            }
+
+            .badge.orange {
+                background: #fff2d8;
+                color: #996b12;
+            }
+
+            .badge.red {
+                background: #fbe5e5;
+                color: #b33a3a;
+            }
+
+            .badge.blue {
+                background: #e5eefb;
+                color: #365d91;
+            }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+            .field label {
+                display: block;
+                font-size: 12px;
+                font-weight: 600;
+                margin-bottom: 7px;
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%;
+                padding: 11px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: white;
+            }
+
+            .field textarea {
+                min-height: 80px;
+                resize: vertical;
+            }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px;
+        }
+
+        .notice {
+            background: #edf3fb;
+            color: #365d91;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .timeline {
+            border-left: 2px solid #dce4ef;
+            padding-left: 20px;
+            margin: 15px 0 15px 8px;
+        }
+
+            .timeline div {
+                position: relative;
+                margin-bottom: 20px;
+                font-size: 13px;
+            }
+
+                .timeline div:before {
+                    content: "";
+                    position: absolute;
+                    left: -26px;
+                    top: 3px;
+                    width: 10px;
+                    height: 10px;
+                    background: var(--blue);
+                    border-radius: 50%;
+                }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 950px) {
+            .cards {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .grid-two {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                padding: 12px;
+                height: auto;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+    <section class="login" id="login">
+        <div class="login-card">
+            <div class="login-logo">✚</div>
+            <h1>FarmaISSSTE</h1>
+            <p>Sistema demostrativo de gestión farmacéutica</p>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label>Usuario</label>
+                    <input id="username" value="demo" required>
+                </div>
+
+                <div class="field">
+                    <label>Perfil de acceso</label>
+                    <select id="loginRole">
+                        <option value="ensenada">Encargado de Farmacia - Ensenada</option>
+                        <option value="enfermeria">Jefa de Enfermeras</option>
+                        <option value="jefeEnfermeras">Jefe de Enfermeras</option>
+                        <option value="medicos">Jefe de Médicos</option>
+                        <option value="directora">Directora del Hospital</option>
+                        <option value="mexicali">Encargado de Farmacia - Mexicali</option>
+                        <option value="transporte">Personal de Transporte</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Contraseña de demostración</label>
+                    <input type="password" id="password" value="demo123" required>
+                </div>
+
+                <button class="btn" style="width:100%;padding:13px" type="submit">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p style="font-size:11px;margin-top:20px">
+                Prototipo académico. Acceso simulado.
+            </p>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN -->
+    <div class="app" id="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                ✚ FarmaISSSTE
+                <small>Gestión farmacéutica</small>
+            </div>
+
+            <div class="nav-title">GENERAL</div>
+            <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+
+            <div class="nav-title">ENSENADA</div>
+            <button class="nav-btn" data-page="inventario">▤ Inventario de demostración</button>
+            <button class="nav-btn" data-page="faltantes">⚠ Revisión de vitrina</button>
+            <button class="nav-btn" data-page="solicitudes">▧ Solicitudes de abasto</button>
+            <button class="nav-btn" data-page="autorizaciones">✓ Autorizaciones</button>
+
+            <div class="nav-title">MEXICALI Y TRANSPORTE</div>
+            <button class="nav-btn" data-page="mexicali">▣ Solicitudes recibidas</button>
+            <button class="nav-btn" data-page="envios">⇢ Preparación y envíos</button>
+
+            <div class="nav-title">CIERRE DEL PROCESO</div>
+            <button class="nav-btn" data-page="recepcion">▣ Recepción</button>
+            <button class="nav-btn" data-page="vitrina">▤ Reabastecimiento</button>
+            <button class="nav-btn" data-page="atencion">✚ Atención y entrega</button>
+            <button class="nav-btn" data-page="historial">◷ Historial</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <strong>ISSSTE | Ensenada - Baja California</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                    <select id="currentRole" title="Cambiar perfil de demostración">
+                        <option value="ensenada">Farmacia Ensenada</option>
+                        <option value="enfermeria">Jefa de enfermeras</option>
+                        <option value="jefeEnfermeras">Jefe de enfermeras</option>
+                        <option value="medicos">Jefe de médicos</option>
+                        <option value="directora">Directora</option>
+                        <option value="mexicali">Farmacia Mexicali</option>
+                        <option value="transporte">Transporte</option>
+                    </select>
+                    <button class="btn gray" onclick="logout()">Salir</button>
+                </div>
+            </header>
+
+            <div class="content" id="content"></div>
+
+            <footer>
+                FARMAISSSTE | Prototipo académico de demostración.
+                No representa un sistema oficial del ISSSTE.
+            </footer>
+        </main>
+    </div>
+
+    <script>// ==========================================
+// 1. DATOS DE DEMOSTRACIÓN
+// ==========================================
+
+const initialInventory = [
+    {id:1,name:"Medicamento de demostración A",stock:12,minimum:15},
+    {id:2,name:"Medicamento de demostración B",stock:0,minimum:10},
+    {id:3,name:"Medicamento de demostración C",stock:3,minimum:12},
+    {id:4,name:"Medicamento de demostración D",stock:20,minimum:15}
+];
+
+let inventory = load("inventory", initialInventory);
+let requests = load("requests", []);
+let history = load("history", []);
+let selectedRequest = null;
+
+let shortageProcess = load("shortageProcess", {
+    signed: false,
+    sealingRequested: false,
+    sealed: false
+});
+
+let role = "ensenada";
+let currentPage = "dashboard";
+
+function load(key, fallback) {
+    try {
+        const data = localStorage.getItem("farma_" + key);
+        return data ? JSON.parse(data) : JSON.parse(JSON.stringify(fallback));
+    } catch {
+        return fallback;
+    }
+}
+
+function save() {
+    localStorage.setItem("farma_inventory", JSON.stringify(inventory));
+    localStorage.setItem("farma_requests", JSON.stringify(requests));
+    localStorage.setItem("farma_history", JSON.stringify(history));
+}
+
+function logAction(folio, action) {
+    history.unshift({
+        folio,
+        action,
+        date: new Date().toLocaleString("es-MX"),
+        user: roleName(role)
+    });
+    save();
+}
+
+function roleName(r) {
+    const names = {
+        ensenada:"Encargado de Farmacia Ensenada",
+        enfermeria:"Jefa de Enfermeras",
+        jefeEnfermeras:"Jefe de Enfermeras",
+        medicos:"Jefe de Médicos",
+        directora:"Directora del Hospital",
+        mexicali:"Encargado de Farmacia Mexicali",
+        transporte:"Personal de Transporte"
+    };
+    return names[r] || r;
+}
+
+function statusBadge(status) {
+    const type =
+        /completad|recibid|autorizad|reabastecid|firmad/i.test(status) ? "green" :
+        /rechazad|cancelad/i.test(status) ? "red" :
+        /pendiente|borrador/i.test(status) ? "orange" : "blue";
+
+    return `<span class="badge ${type}">${status}</span>`;
+}
+
+function moneyDate() {
+    return new Date().toLocaleDateString("es-MX");
+}
+
+// ==========================================
+// 2. INICIO Y CAMBIO DE PERFIL
+// ==========================================
+
+document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    role = document.getElementById("loginRole").value;
+    document.getElementById("currentRole").value = role;
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    navigate("dashboard");
+});
+
+document.getElementById("currentRole").addEventListener("change", e => {
+    role = e.target.value;
+    navigate("dashboard");
+});
+
+function logout() {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("login").style.display = "flex";
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => navigate(btn.dataset.page));
+});
+
+function navigate(page) {
+    currentPage = page;
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === page);
+    });
+
+    render();
+}
+
+// ==========================================
+// 3. RENDERIZADO DE PANTALLAS
+// ==========================================
+
+function render() {
+    const content = document.getElementById("content");
+
+    const pages = {
+        dashboard:dashboardPage,
+        inventario:inventoryPage,
+        faltantes:shortagePage,
+        solicitudes:requestPage,
+        autorizaciones:approvalPage,
+        mexicali:mexicaliPage,
+        envios:shippingPage,
+        recepcion:receptionPage,
+        vitrina:restockPage,
+        atencion:carePage,
+        historial:historyPage
+    };
+
+    content.innerHTML = (pages[currentPage] || dashboardPage)();
+}
+
+// ==========================================
+// 4. DASHBOARD
+// ==========================================
+
+function dashboardPage() {
+    const pending = requests.filter(r => !["Completada","Rechazada"].includes(r.status)).length;
+    const authorized = requests.filter(r => r.status === "Autorizada").length;
+    const shipping = requests.filter(r => r.status === "En tránsito").length;
+    const completed = requests.filter(r => r.status === "Completada").length;
+
+    return `
+        <h1>Panel principal</h1>
+        <p class="subtitle">Bienvenido, ${roleName(role)}. Resumen del proceso de reabastecimiento.</p>
+
+        <div class="notice">
+            <strong>Unidad:</strong> ISSSTE Ensenada, Baja California.
+            <br>Este panel contiene información ficticia para demostración.
+        </div>
+
+        <div class="cards">
+            <div class="card"><span class="symbol">▧</span><small>Solicitudes activas</small><strong>${pending}</strong></div>
+            <div class="card"><span class="symbol">✓</span><small>Autorizadas</small><strong>${authorized}</strong></div>
+            <div class="card"><span class="symbol">⇢</span><small>En tránsito</small><strong>${shipping}</strong></div>
+            <div class="card"><span class="symbol">▣</span><small>Completadas</small><strong>${completed}</strong></div>
+        </div>
+
+        <div class="grid-two">
+            <div class="panel">
+                <h2>Acciones principales</h2>
+                <button class="btn" onclick="navigate('faltantes')">Revisar vitrina</button>
+                <button class="btn" onclick="navigate('solicitudes')">Crear solicitud</button>
+                <button class="btn" onclick="navigate('autorizaciones')">Ver autorizaciones</button>
+            </div>
+            <div class="panel">
+                <h2>Etapas del procedimiento</h2>
+                <div class="timeline">
+                    <div>Detección de faltantes en Ensenada</div>
+                    <div>Elaboración y autorización de solicitud</div>
+                    <div>Registro y preparación en Mexicali</div>
+                    <div>Transporte y recepción</div>
+                    <div>Reabastecimiento de vitrina</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Solicitudes recientes</h2>
+            ${requestTable(requests.slice(0,5))}
+        </div>
+    `;
+}
+
+// ==========================================
+// 5. INVENTARIO DE DEMOSTRACIÓN
+// ==========================================
+
+function inventoryPage() {
+    return `
+        <h1>Inventario de demostración</h1>
+        <p class="subtitle">Consulta de existencias ficticias para representar la revisión de vitrina.</p>
+
+        <div class="notice">Los productos y cantidades mostrados no corresponden a existencias reales.</div>
+
+        <div class="panel">
+            <h2>Medicamentos de ejemplo</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Identificador</th><th>Descripción</th><th>Existencia ilustrativa</th><th>Referencia mínima</th><th>Estado</th></tr></thead>
+                    <tbody>
+                    ${inventory.map(m=>`
+                        <tr>
+                            <td>MED-${m.id}</td>
+                            <td>${m.name}</td>
+                            <td>${m.stock}</td>
+                            <td>${m.minimum}</td>
+                            <td>${m.stock <= 0 ? statusBadge("Agotado") : m.stock < m.minimum ? statusBadge("Bajo") : statusBadge("Disponible")}</td>
+                        </tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <button class="btn" onclick="navigate('faltantes')">Continuar a revisión de vitrina</button>
+    `;
+}
+
+// ==========================================
+// 6. REVISIÓN Y DETECCIÓN DE FALTANTES
+// ==========================================
+
+
+
+
+function shortagePage() {
+    const missing = inventory.filter(m => m.stock < m.minimum);
+
+    let missingContent = "";
+
+    if (missing.length > 0) {
+        let rows = "";
+
+        missing.forEach(function (m) {
+            rows += "<tr>";
+            rows += "<td>" + m.name + "</td>";
+            rows += "<td>" + m.stock + "</td>";
+            rows += "<td>" + m.minimum + "</td>";
+            rows += "</tr>";
+        });
+
+        missingContent =
+            "<table>" +
+            "<thead>" +
+            "<tr>" +
+            "<th>Elemento</th>" +
+            "<th>Existencia</th>" +
+            "<th>Referencia mínima</th>" +
+            "</tr>" +
+            "</thead>" +
+            "<tbody>" + rows + "</tbody>" +
+            "</table>";
+    } else {
+        missingContent = "<p>No se detectaron faltantes.</p>";
+    }
+
+    return (
+        "<h1>Revisión de vitrina</h1>" +
+        "<p class='subtitle'>Revisión y elaboración de lista de faltantes.</p>" +
+
+        "<div class='panel'>" +
+        "<h2>Responsable de revisión</h2>" +
+        "<p>Supervisora de enfermería</p>" +
+        "<p>Unidad: ISSSTE Ensenada</p>" +
+        "<p>Fecha: " + moneyDate() + "</p>" +
+        "</div>" +
+
+        "<div class='panel'>" +
+        "<h2>Medicamentos faltantes (datos ficticios)</h2>" +
+        missingContent +
+        "</div>" +
+
+        "<div class='panel'>" +
+        "<h2>Seguimiento de lista de faltantes</h2>" +
+
+        "<p>Firma del jefe de médicos: " +
+        statusBadge(shortageProcess.signed ? "Firmada" : "Pendiente") +
+        "</p>" +
+
+        "<p>Solicitud de sellado: " +
+        statusBadge(shortageProcess.sealingRequested ? "Solicitada" : "Pendiente") +
+        "</p>" +
+
+        "<p>Recepción de lista sellada: " +
+        statusBadge(shortageProcess.sealed ? "Recibida" : "Pendiente") +
+        "</p>" +
+
+        "<button class='btn' onclick='signShortageList()'>" +
+        "Registrar firma del jefe de médicos" +
+        "</button>" +
+
+        "<button class='btn orange' onclick='requestSealing()'>" +
+        "Solicitar sellado de lista" +
+        "</button>" +
+
+        "<button class='btn green' onclick='receiveSealedList()'>" +
+        "Registrar recepción de lista sellada" +
+        "</button>" +
+        "</div>" +
+
+        "<div class='notice'>" +
+        "Una vez completadas estas etapas, se podrá elaborar la solicitud de abasto." +
+        "</div>" +
+
+        "<button class='btn' onclick=\"navigate('solicitudes')\" " +
+        (shortageProcess.sealed ? "" : "disabled") + ">" +
+        "Continuar a solicitud de abasto" +
+        "</button>"
+    );
+}
+
+
+
+
+function signShortageList() {
+    if (role !== "medicos") {
+        alert("Selecciona el perfil de Jefe de Médicos.");
+        return;
+    }
+
+    shortageProcess.signed = true;
+    saveShortage();
+    navigate("faltantes");
+}
+
+function requestSealing() {
+    if (role !== "ensenada") {
+        alert("Selecciona el perfil de Farmacia Ensenada.");
+        return;
+    }
+
+    if (!shortageProcess.signed) {
+        alert("Primero debe registrarse la firma del jefe de médicos.");
+        return;
+    }
+
+    shortageProcess.sealingRequested = true;
+    saveShortage();
+    navigate("faltantes");
+}
+
+function receiveSealedList() {
+    if (role !== "ensenada") {
+        alert("Selecciona el perfil de Farmacia Ensenada.");
+        return;
+    }
+
+    if (!shortageProcess.sealingRequested) {
+        alert("Primero debe solicitarse el sellado.");
+        return;
+    }
+
+    shortageProcess.sealed = true;
+    saveShortage();
+    navigate("faltantes");
+}
+
+function saveShortage() {
+    localStorage.setItem(
+        "farma_shortageProcess",
+        JSON.stringify(shortageProcess)
+    );
+}
+
+
+// ==========================================
+// 7. SOLICITUDES DE ABASTO
+// ==========================================
+
+function requestPage() {
+    if (!shortageProcess.sealed) {
+        return `
+            <h1>Solicitudes de abasto</h1>
+            <div class="notice">
+                Primero debe completarse la revisión, firma y
+                recepción de la lista sellada de faltantes.
+            </div>
+            <button class="btn" onclick="navigate('faltantes')">
+                Regresar a revisión de vitrina
+            </button>
+        `;
+    }
+
+    return `
+        <h1>Solicitudes de abasto</h1>
+        <p class="subtitle">Elaboración y seguimiento de solicitudes de Ensenada.</p>
+
+        <div class="panel">
+            <h2>Nueva solicitud</h2>
+            <form id="requestForm" class="form-grid">
+                <div class="field">
+                    <label>Unidad solicitante</label>
+                    <input value="ISSSTE Ensenada" readonly>
+                </div>
+                <div class="field">
+                    <label>Unidad de abastecimiento</label>
+                    <input value="Farmacia ISSSTE Mexicali" readonly>
+                </div>
+                <div class="field">
+                    <label>Responsable</label>
+                    <input value="Encargado de Farmacia Ensenada" readonly>
+                </div>
+                <div class="field">
+                    <label>Fecha</label>
+                    <input value="${moneyDate()}" readonly>
+                </div>
+                <div class="field">
+                    <label>Elemento de demostración</label>
+                    <select id="product">
+                        ${inventory.map(m => `<option value="${m.id}">${m.name}</option>`).join("")}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Cantidad ilustrativa solicitada</label>
+                    <input type="number" id="quantity" min="1" value="5" required>
+                </div>
+                <div class="field full">
+                    <label>Observaciones</label>
+                    <textarea id="observations" placeholder="Descripción de demostración..."></textarea>
+                </div>
+                <div class="full">
+                    <button class="btn" type="submit">Crear solicitud</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Solicitudes registradas</h2>
+            ${requestTable(requests)}
+        </div>
+    `;
+}
+
+
+document.addEventListener("submit", e => {
+    if(e.target.id !== "requestForm") return;
+
+    e.preventDefault();
+
+    const product = inventory.find(m=>m.id === Number(document.getElementById("product").value));
+    const quantity = Number(document.getElementById("quantity").value);
+
+    if(!product || !Number.isInteger(quantity) || quantity < 1) {
+        alert("Verifica los datos de demostración.");
+        return;
+    }
+
+    const request = {
+        id:Date.now(),
+        folio:"ENS-" + String(requests.length+1).padStart(3,"0"),
+        product:product.name,
+        quantity,
+        observations:document.getElementById("observations").value,
+        date:moneyDate(),
+        status:"Pendiente de firmas",
+        approvals:{
+            jefeEnfermeras:false,
+            medicos:false,
+            directora:false
+        },
+        receivedMexicali:false,
+        prepared:false,
+        shipped:false,
+        receivedEnsenada:false,
+        restocked:false
+    };
+
+    requests.unshift(request);
+    save();
+    logAction(request.folio,"Solicitud de abasto creada");
+    alert("Solicitud de demostración creada correctamente.");
+    render();
+});
+
+function requestTable(list) {
+    if(!list.length) return `<div class="empty">No hay solicitudes registradas.</div>`;
+
+    return `
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Folio</th><th>Fecha</th><th>Elemento</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead>
+        <tbody>${list.map(r=>`
+            <tr>
+                <td>${r.folio}</td>
+                <td>${r.date}</td>
+                <td>${r.product}</td>
+                <td>${r.quantity}</td>
+                <td>${statusBadge(r.status)}</td>
+                <td><button class="btn" onclick="showDetail(${r.id})">Ver</button></td>
+            </tr>
+        `).join("")}</tbody>
+    </table></div>`;
+}
+
+// ==========================================
+// 8. DETALLE DE SOLICITUD Y AUTORIZACIONES
+// ==========================================
+
+function showDetail(id) {
+    const r = requests.find(x=>x.id === id);
+    if(!r) return;
+
+    selectedRequest = id;
+
+    document.getElementById("content").innerHTML = `
+        <h1>Detalle de solicitud</h1>
+        <p class="subtitle">Folio ${r.folio}</p>
+
+        <div class="panel">
+            <h2>Información general</h2>
+            <p><strong>Origen:</strong> ISSSTE Ensenada</p>
+            <p><strong>Destino:</strong> Farmacia ISSSTE Mexicali</p>
+            <p><strong>Fecha:</strong> ${r.date}</p>
+            <p><strong>Elemento:</strong> ${r.product}</p>
+            <p><strong>Cantidad ilustrativa:</strong> ${r.quantity}</p>
+            <p><strong>Observaciones:</strong> ${r.observations || "Sin observaciones"}</p>
+            <p><strong>Estado:</strong> ${statusBadge(r.status)}</p>
+        </div>
+
+        <div class="panel">
+            <h2>Seguimiento de autorizaciones</h2>
+            ${approvalList(r)}
+        </div>
+
+        <button class="btn gray" onclick="navigate('solicitudes')">Volver a solicitudes</button>
+    `;
+}
+
+function approvalList(r) {
+    const steps = [
+        ["jefeEnfermeras","Jefe de Enfermeras"],
+        ["medicos","Jefe de Médicos"],
+        ["directora","Directora del Hospital"]
+    ];
+
+    return steps.map(([key,name])=>`
+        <p>${name}: ${r.approvals[key] ? statusBadge("Aprobado - demostración") : statusBadge("Pendiente")}</p>
+    `).join("");
+}
+
+function approvalPage() {
+    return `
+        <h1>Revisión y autorizaciones</h1>
+        <p class="subtitle">Seguimiento de las firmas de la solicitud de abasto.</p>
+        <div class="notice">Las aprobaciones de este prototipo son simuladas y no tienen validez institucional.</div>
+
+        ${requests.length ? requests.map(r=>`
+            <div class="panel">
+                <h2>${r.folio} — ${r.product}</h2>
+                <p>Estado: ${statusBadge(r.status)}</p>
+                ${approvalList(r)}
+                <button class="btn" onclick="approve(${r.id},'jefeEnfermeras')">Firma Jefe de Enfermeras</button>
+                <button class="btn" onclick="approve(${r.id},'medicos')">Firma Jefe de Médicos</button>
+                <button class="btn green" onclick="approve(${r.id},'directora')">Autorizar Directora</button>
+                <button class="btn gray" onclick="showDetail(${r.id})">Ver solicitud</button>
+            </div>
+        `).join("") : `<div class="panel empty">No hay solicitudes pendientes.</div>`}
+    `;
+}
+
+function approve(id,key) {
+    const r = requests.find(x=>x.id === id);
+    if(!r) return;
+
+    const allowed = {
+        jefeEnfermeras:"jefeEnfermeras",
+        medicos:"medicos",
+        directora:"directora"
+    };
+
+    if(role !== allowed[key]) {
+        alert("Cambia al perfil correspondiente para simular esta autorización.");
+        return;
+    }
+
+    const order = ["jefeEnfermeras","medicos","directora"];
+    const index = order.indexOf(key);
+
+    if(index > 0 && !r.approvals[order[index-1]]) {
+        alert("Primero debe completarse la etapa anterior del flujo.");
+        return;
+    }
+
+    if(r.approvals[key]) {
+        alert("Esta etapa ya está registrada.");
+        return;
+    }
+
+    r.approvals[key] = true;
+
+    if(order.every(k=>r.approvals[k])) {
+        r.status = "Autorizada";
+    } else {
+        r.status = "Pendiente de firmas";
+    }
+
+    save();
+    logAction(r.folio,"Autorización simulada: " + roleName(role));
+    render();
+}
+
+// ==========================================
+// 9. RECEPCIÓN EN MEXICALI
+// ==========================================
+
+function mexicaliPage() {
+    return `
+        <h1>Farmacia ISSSTE Mexicali</h1>
+        <p class="subtitle">Recepción y registro de solicitudes procedentes de Ensenada.</p>
+
+        <div class="notice">Esta sección representa el registro de la solicitud en el sistema de farmacia.</div>
+
+        ${requests.filter(r=>r.status !== "Pendiente de firmas" && r.status !== "Rechazada").length ?
+        requests.filter(r=>r.status !== "Pendiente de firmas" && r.status !== "Rechazada").map(r=>`
+            <div class="panel">
+                <h2>${r.folio}</h2>
+                <p>Origen: ISSSTE Ensenada</p>
+                <p>Elemento: ${r.product}</p>
+                <p>Estado: ${statusBadge(r.status)}</p>
+                <p>Registro en Mexicali: ${r.receivedMexicali ? statusBadge("Registrada") : statusBadge("Pendiente")}</p>
+                <button class="btn green" onclick="receiveMexicali(${r.id})" ${r.receivedMexicali?"disabled":""}>Registrar solicitud recibida</button>
+            </div>
+        `).join("") : `<div class="panel empty">No hay solicitudes autorizadas disponibles.</div>`}
+    `;
+}
+
+function receiveMexicali(id) {
+    const r = requests.find(x=>x.id === id);
+    if(role !== "mexicali") return alert("Selecciona el perfil de Farmacia Mexicali.");
+    if(!r || r.status !== "Autorizada") return;
+
+    r.receivedMexicali = true;
+    r.status = "Registrada en Mexicali";
+    save();
+    logAction(r.folio,"Solicitud registrada en Mexicali");
+    render();
+}
+
+// ==========================================
+// 10. PREPARACIÓN Y TRANSPORTE
+// ==========================================
+
+function shippingPage() {
+    return `
+        <h1>Preparación y transporte</h1>
+        <p class="subtitle">Registro demostrativo de preparación y envío de la solicitud.</p>
+
+        ${requests.filter(r=>r.receivedMexicali).map(r=>`
+            <div class="panel">
+                <h2>${r.folio}</h2>
+                <p>Elemento: ${r.product}</p>
+                <p>Cantidad ilustrativa: ${r.quantity}</p>
+                <p>Preparación: ${statusBadge(r.prepared?"Preparada":"Pendiente")}</p>
+                <p>Transporte: ${statusBadge(r.shipped?"En tránsito":"Pendiente")}</p>
+                <button class="btn" onclick="prepare(${r.id})" ${r.prepared?"disabled":""}>Confirmar preparación</button>
+                <button class="btn green" onclick="ship(${r.id})" ${!r.prepared || r.shipped?"disabled":""}>Registrar salida del transporte</button>
+            </div>
+        `).join("") || `<div class="panel empty">No hay solicitudes registradas en Mexicali.</div>`}
+    `;
+}
+
+function prepare(id) {
+    if(role !== "mexicali") return alert("Selecciona el perfil de Farmacia Mexicali.");
+
+    const r = requests.find(x=>x.id === id);
+    if(!r || !r.receivedMexicali) return;
+
+    r.prepared = true;
+    r.status = "Preparada para envío";
+    save();
+    logAction(r.folio,"Preparación registrada en Mexicali");
+    render();
+}
+
+function ship(id) {
+    if(role !== "transporte") return alert("Selecciona el perfil de Personal de Transporte.");
+
+    const r = requests.find(x=>x.id === id);
+    if(!r || !r.prepared) return;
+
+    r.shipped = true;
+    r.status = "En tránsito";
+    save();
+    logAction(r.folio,"Salida de transporte registrada");
+    render();
+}
+
+// ==========================================
+// 11. RECEPCIÓN EN ENSENADA
+// ==========================================
+
+function receptionPage() {
+    return `
+        <h1>Recepción de medicamentos</h1>
+        <p class="subtitle">Registro de llegada de medicamentos a Ensenada.</p>
+
+        ${requests.filter(r=>r.shipped).map(r=>`
+            <div class="panel">
+                <h2>${r.folio}</h2>
+                <p>Origen: Farmacia Mexicali</p>
+                <p>Destino: ISSSTE Ensenada</p>
+                <p>Elemento: ${r.product}</p>
+                <p>Cantidad ilustrativa: ${r.quantity}</p>
+                <p>Recepción: ${statusBadge(r.receivedEnsenada?"Recibida":"Pendiente")}</p>
+                <button class="btn green" onclick="receiveEnsenada(${r.id})" ${r.receivedEnsenada?"disabled":""}>Confirmar recepción</button>
+            </div>
+        `).join("") || `<div class="panel empty">No hay envíos disponibles para recibir.</div>`}
+    `;
+}
+
+function receiveEnsenada(id) {
+    if(role !== "ensenada") return alert("Selecciona el perfil de Farmacia Ensenada.");
+
+    const r = requests.find(x=>x.id === id);
+    if(!r || !r.shipped) return;
+
+    r.receivedEnsenada = true;
+    r.status = "Recibida en Ensenada";
+    save();
+    logAction(r.folio,"Recepción registrada en Ensenada");
+    render();
+}
+
+// ==========================================
+// 12. REABASTECIMIENTO DE VITRINA
+// ==========================================
+
+function restockPage() {
+    return `
+        <h1>Reabastecimiento de vitrina</h1>
+        <p class="subtitle">Registro de reabastecimiento y notificación a enfermería.</p>
+
+        ${requests.filter(r=>r.receivedEnsenada).map(r=>`
+            <div class="panel">
+                <h2>${r.folio}</h2>
+                <p>Elemento: ${r.product}</p>
+                <p>Estado: ${statusBadge(r.restocked?"Reabastecimiento completado":"Pendiente")}</p>
+                <p>Responsable: Jefa de Enfermeras</p>
+                <button class="btn green" onclick="restock(${r.id})" ${r.restocked?"disabled":""}>Registrar reabastecimiento</button>
+            </div>
+        `).join("") || `<div class="panel empty">No hay medicamentos recibidos pendientes de reabastecimiento.</div>`}
+    `;
+}
+
+function restock(id) {
+    if(role !== "enfermeria") return alert("Selecciona el perfil de Jefa de Enfermeras.");
+
+    const r = requests.find(x=>x.id === id);
+    if(!r || !r.receivedEnsenada) return;
+
+    r.restocked = true;
+    r.status = "Completada";
+    save();
+    logAction(r.folio,"Reabastecimiento de vitrina registrado");
+    render();
+}
+
+// ==========================================
+// 13. ATENCIÓN Y ENTREGA
+// ==========================================
+
+function carePage() {
+    return `
+        <h1>Atención y entrega</h1>
+        <p class="subtitle">Representación del cierre asistencial del proceso RAD.</p>
+
+        <div class="panel">
+            <h2>Flujo de atención</h2>
+            <div class="timeline">
+                <div>Paciente acude a consulta.</div>
+                <div>Médico examina al paciente y genera receta.</div>
+                <div>Enfermera recibe receta y solicita medicamento.</div>
+                <div>Se revisa la disponibilidad en vitrina.</div>
+                <div>Se recibe y recoge el medicamento cuando corresponde.</div>
+                <div>Enfermera realiza la dosificación conforme a la receta.</div>
+            </div>
+            <div class="notice">Esta sección representa las actividades asistenciales del diagrama; no registra recetas ni datos clínicos reales.</div>
+        </div>
+    `;
+}
+
+// ==========================================
+// 14. HISTORIAL
+// ==========================================
+
+function historyPage() {
+    return `
+        <h1>Historial de movimientos</h1>
+        <p class="subtitle">Registro de las acciones realizadas durante la demostración.</p>
+
+        <div class="panel">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Folio</th><th>Acción</th><th>Responsable</th><th>Fecha</th></tr></thead>
+                    <tbody>
+                    ${history.length ? history.map(h=>`
+                        <tr>
+                            <td>${h.folio}</td>
+                            <td>${h.action}</td>
+                            <td>${h.user}</td>
+                            <td>${h.date}</td>
+                        </tr>
+                    `).join("") : `<tr><td colspan="4" class="empty">Todavía no hay movimientos registrados.</td></tr>`}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <button class="btn gray" onclick="exportData()">Descargar historial CSV</button>
+    `;
+}
+
+// ==========================================
+// 15. EXPORTACIÓN Y GUARDADO
+// ==========================================
+
+function exportData() {
+    const rows = [
+        ["Folio","Acción","Responsable","Fecha"],
+        ...history.map(h=>[h.folio,h.action,h.user,h.date])
+    ];
+
+    const csv = rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+    const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Historial_FarmaISSSTE.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Iniciar en el panel de acceso</script>
+</body>
+</html>
