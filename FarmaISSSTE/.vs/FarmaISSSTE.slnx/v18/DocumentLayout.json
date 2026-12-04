@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\",
+  "WorkspaceRootPath": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|c:\\5to\\pgm visual\\farmaissste\\farmaissste\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|c:\\5to\\pgm visual\\ing-procesos-prototipo\\farmaissste\\farmaissste\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|solutionrelative:farmaissste\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|c:\\5to\\pgm visual\\farmaissste\\farmaissste\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|c:\\5to\\pgm visual\\ing-procesos-prototipo\\farmaissste\\farmaissste\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3269347C-AAE2-28E5-9E0A-87426ABFFE68}|FarmaISSSTE\\FarmaISSSTE.csproj|solutionrelative:farmaissste\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -28,11 +28,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "index.html",
-              "DocumentMoniker": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\wwwroot\\index.html",
+              "DocumentMoniker": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\wwwroot\\index.html",
               "RelativeDocumentMoniker": "FarmaISSSTE\\wwwroot\\index.html",
-              "ToolTip": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\wwwroot\\index.html",
+              "ToolTip": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\wwwroot\\index.html",
               "RelativeToolTip": "FarmaISSSTE\\wwwroot\\index.html",
-              "ViewState": "AgIAALcDAAAAAAAAAAAUwNYDAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAPUEAAAAAAAAAADwvwEFAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-12-03T22:25:05.354Z",
               "EditorCaption": ""
@@ -41,9 +41,9 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\Program.cs",
+              "DocumentMoniker": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\Program.cs",
               "RelativeDocumentMoniker": "FarmaISSSTE\\Program.cs",
-              "ToolTip": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\Program.cs",
+              "ToolTip": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\Program.cs",
               "RelativeToolTip": "FarmaISSSTE\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

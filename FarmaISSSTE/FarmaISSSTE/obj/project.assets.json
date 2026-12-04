@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\FarmaISSSTE.csproj",
+      "projectUniqueName": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\FarmaISSSTE.csproj",
       "projectName": "FarmaISSSTE",
-      "projectPath": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\FarmaISSSTE.csproj",
+      "projectPath": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\FarmaISSSTE.csproj",
       "packagesPath": "C:\\Users\\thefk\\.nuget\\packages\\",
-      "outputPath": "C:\\5TO\\PGM VISUAL\\FarmaISSSTE\\FarmaISSSTE\\obj\\",
+      "outputPath": "C:\\5TO\\PGM VISUAL\\ING-PROCESOS-prototipo\\FarmaISSSTE\\FarmaISSSTE\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
